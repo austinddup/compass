@@ -1,0 +1,238 @@
+.checkin {
+  border: 1px solid #cbd6c2;
+  border-radius: 10px;
+  padding: 32px;
+  background: #eef2e8;
+  display: grid;
+  gap: 18px;
+}
+.scope {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--muted-foreground);
+}
+.form {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.8fr) minmax(0, 2fr);
+  gap: 16px 18px;
+  align-items: start;
+}
+.field {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+.field label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--foreground);
+}
+.field label span {
+  color: var(--destructive);
+}
+.control,
+.select {
+  height: 44px;
+  font-size: 14px;
+  background: var(--card);
+}
+.select {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--input);
+  border-radius: var(--radius);
+  padding: 0 10px;
+  color: var(--foreground);
+  outline: none;
+}
+.select:focus-visible {
+  border-color: var(--ring);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring), transparent 50%);
+}
+.select[aria-invalid="true"] {
+  border-color: var(--destructive);
+}
+.select:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.noteMeta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.counter {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--muted-foreground);
+  font-variant-numeric: tabular-nums;
+}
+.fieldError {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--destructive);
+}
+.submitRow {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-end;
+}
+.submit,
+.action,
+.delete {
+  min-height: 44px;
+  padding-inline: 16px;
+}
+.submit {
+  min-width: 120px;
+}
+.status:empty,
+.alert:empty {
+  display: none;
+}
+.status {
+  font-size: 13px;
+  color: var(--primary);
+}
+.alert {
+  border-left: 2px solid var(--destructive);
+  padding: 6px 0 6px 12px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--destructive);
+}
+.history {
+  border-top: 1px solid #cbd6c2;
+  padding-top: 20px;
+  display: grid;
+  gap: 10px;
+}
+.historyHeader {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.historyHeader h3 {
+  font: 20px var(--serif);
+  outline: none;
+}
+.backupActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.backupHint,
+.empty,
+.corrupt {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--muted-foreground);
+}
+.corrupt {
+  font-size: 13px;
+  color: var(--destructive);
+}
+.list {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  display: grid;
+}
+.item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 16px;
+  padding: 14px 0;
+  border-top: 1px solid #d9e1d2;
+}
+.itemMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  font-size: 13px;
+  min-width: 0;
+}
+.itemMeta time {
+  color: var(--muted-foreground);
+  font-variant-numeric: tabular-nums;
+}
+.itemMeta strong {
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.itemNote {
+  grid-column: 1;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.item .delete {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+}
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgb(9 35 28 / 0.35);
+}
+.dialog {
+  position: fixed;
+  z-index: 61;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(440px, calc(100vw - 32px));
+  border-radius: 10px;
+  background: var(--card);
+  padding: 24px;
+  box-shadow: 0 18px 48px rgb(9 35 28 / 0.18);
+  display: grid;
+  gap: 12px;
+}
+.dialogTitle {
+  font: 20px var(--serif);
+}
+.dialogBody {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--muted-foreground);
+}
+.dialogActions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 8px;
+}
+.danger {
+  color: var(--destructive);
+}
+@media (max-width: 720px) {
+  .checkin {
+    padding: 20px 16px;
+  }
+  .form {
+    grid-template-columns: 1fr;
+  }
+  .submit {
+    width: 100%;
+  }
+  .item {
+    grid-template-columns: 1fr;
+  }
+  .item .delete {
+    grid-column: 1;
+    grid-row: auto;
+    justify-self: start;
+  }
+}
