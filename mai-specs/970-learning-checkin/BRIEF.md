@@ -2,7 +2,7 @@
 
 | 项 | 值 |
 |---|---|
-| Phase | draft |
+| Phase | done |
 | Profile | standard |
 | 优先级 | P1 |
 | 负责人 | austin |
@@ -33,4 +33,5 @@
 | 需求 | [PRD](spec/PRD.md) | 已评审确认（2026-11-25） | 需求与 AC 的有效维护源；Q1–Q5 已确认 |
 | 设计 | [技术方案](design/TECH_DESIGN.md) | 已按评审修订（2026-11-26） | 纯前端：`lib/checkin.ts` 规则模块 + `LearningCheckin` 组件 + `/learning#checkin`；D5 已确认：规则层 `node --test` + 页面层 Playwright E2E，不接入 CI；HTML 审阅版未生成：项目渲染器依赖的 `.agents/skills/my-design-to-html/` 未安装 |
 | 方案评审 | [方案评审](review/design_review.md) | 复核通过（2026-11-26） | P1-1 参数传入课次集合（D9）；P1-2 选 b，E2E 先验证弹窗是否翻屏；P2 四项全部采纳（含 D10 非法条目保留） |
-| 实现与验收 | [实施与验收记录](IMPLEMENTATION.md)、[相关 Prompt](PROMPTS.md) | 已实现，自动验收通过（2026-11-26） | T1–T8 完成；lint / typecheck / test（48）/ build / E2E（14）通过；对比度、视觉、本人演示待人工确认；改动未提交 |
+| 实现与验收 | [实施与验收记录](IMPLEMENTATION.md)、[相关 Prompt](PROMPTS.md) | 验收通过（2026-11-27） | T1–T8 完成；lint / typecheck / test（49）/ build / E2E（14）通过；负责人浏览器实测与本人演示完成；对比度测量经负责人决定跳过 |
+| 代码评审 | [代码评审](review/code_review.md) | 通过，P2-1~3 已修复复核（2026-11-27） | 无 P0 / P1；已提交 `483b476` |

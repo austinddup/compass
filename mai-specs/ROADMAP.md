@@ -17,7 +17,6 @@
 | 973 | [第 23 课 Agentic Search：企业知识库与跨源经营诊断](973-lesson-23-agentic-search/BRIEF.md) | standard | P1 | 为学员提供合成企业知识库、可复算的零售样本和需要多轮跨源检索的经营任务。 |
 | 972 | [第 24 课｜动态上下文选择与压缩](972-lesson-24-context-selection-compression/BRIEF.md) | standard | P1 | 为 SQL、异常归因与经营报告按预算选择和压缩上下文，验证关键事实与任务质量。 |
 | 971 | [第 26 课｜ContextOps](971-lesson-26-context-ops/BRIEF.md) | standard | P1 | 从经营分析错误定位上下文决策，回放策略并经评测、灰度和回滚完成发布。 |
-| 970 | [学习打卡工具](970-learning-checkin/BRIEF.md) | standard | P1 | 在 Home App 中记录所学课次、学习日期与一句学习收获，并查看刷新后仍保留的打卡历史。 |
 
 ## 进行中
 
@@ -35,6 +34,7 @@
 
 | 需求 | 标题                                                                                        | 规格     | 优先级 | 说明                                                                                                                    |
 | ---- | ------------------------------------------------------------------------------------------- | -------- | ------ | ----------------------------------------------------------------------------------------------------------------------- |
+| 970 | [学习打卡工具](970-learning-checkin/BRIEF.md) | standard | P1 | Home `/learning` 打卡：课次、日期与收获本地保存，支持导出 / 导入备份；单测 49、E2E 14 通过，代码评审通过 |
 | 978 | [Showcase 隔离与 Agent 通用能力收敛](978-showcase-isolation/BRIEF.md) | simple | P1 | 通用工具收敛、Showcase 隔离与长期规范完成；静态检查、构建、真实模型与数据库、Sandbox、审批恢复及浏览器验收通过 |
 | 979 | [Agent 工具目录与统一注册](979-tool-catalog/BRIEF.md) | simple | P1 | 16 个工具独立目录、统一清单、Todo/Python 去耦完成；375 项 Agent 测试及静态检查、构建通过 |
 | 980 | [通用 Agent Runtime 与过期案例清理](980-generic-agent-runtime/BRIEF.md) | simple | P1 | 通用 Harness/Runtime 与显式能力装配完成；357 项单元、27 项 Worker、89 项集成通过，2 项服务重启测试未启用 |
