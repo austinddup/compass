@@ -15,6 +15,7 @@ import {
 import { StoryPage } from "@/components/story-page";
 import { Disclosure } from "@/components/ui/disclosure";
 import { CopyBlock, FAQ, ReadinessChecklist } from "@/components/learning-tools";
+import { LearningCheckin } from "@/components/learning-checkin";
 import s from "@/components/engineering-story.module.css";
 import l from "./learning.module.css";
 
@@ -26,6 +27,7 @@ export const metadata: Metadata = {
 const chapters = [
   ["rhythm", "授课模式"],
   ["ready", "课前准备"],
+  ["checkin", "学习打卡"],
   ["materials", "随课资料"],
   ["assignment", "作业与检查点"],
   ["submission", "提交方案"],
@@ -230,9 +232,31 @@ export default function LearningPage() {
                     查看 SDD 研发流程 <ArrowRight size={15} aria-hidden="true" />
                   </Link>
                 </Disclosure>
+                <Link className={l.textLink} href="#checkin">
+                  前往学习打卡 <ArrowRight size={15} aria-hidden="true" />
+                </Link>
               </article>
             </div>
           </div>
+        </div>
+      </section>
+      <section
+        id="checkin"
+        data-chapter
+        className={`${s.screen} ${s.white}`}
+        aria-labelledby="checkin-title"
+      >
+        <div className={s.inner}>
+          <header className={s.heading}>
+            <p className={s.kicker}>课前练习 · 学习打卡</p>
+            <h2 id="checkin-title">
+              学习打卡，<em>记下每一课的收获。</em>
+            </h2>
+            <p className={s.lead}>
+              每学完一课，选择课次和学习日期，写一句收获；历史按日期倒序排列，可导出备份。
+            </p>
+          </header>
+          <LearningCheckin />
         </div>
       </section>
       <section

@@ -15,6 +15,7 @@ pnpm dev -F home
 pnpm lint -F home
 pnpm typecheck -F home
 pnpm test -F home
+pnpm test:e2e -F home # 学习打卡 E2E：先 build:static，再在 8111 端口的静态站点上运行 Playwright
 pnpm build -F home
 pnpm run deploy home # 本机 Docker 部署，需先停止占用 8101 的开发服务
 pnpm --filter @compass/home start
@@ -34,7 +35,7 @@ Docker 入口先从规范源准备 public 素材，再在镜像内以 `HOME_STAN
 | `/architecture`         | 六屏纵向介绍：架构挑战、业务数据结构、Runtime / Harness 与核心目标、架构选型、指定架构原图、Compass DataAgent 系统数据结构；业务九域与系统十二域均支持完整 Mermaid ER、表字段、缩放、拖动与按表定位 |
 | `/scaffold`             | 七屏纵向介绍：技术栈、Monorepo、工程规范、研发流程、my-ai-infra、数据文件与初始化、软件环境；可展开选型 / 完整启动步骤、复制命令与排障 FAQ                                                          |
 | `/course`               | V5 七篇独立 Landing 模块（11–43 课）：工程 / 算法产出地图、逐课任务、演示验收、工程补齐；搜索与 CSV 导出                                                                                            |
-| `/learning`             | 五屏学习指南：授课模式、课前准备、随课资料、四次作业检查点、待定提交方案；准备清单本地保存                                                                                                          |
+| `/learning`             | 六屏学习指南：授课模式、课前准备、学习打卡、随课资料、四次作业检查点、待定提交方案；准备清单与打卡记录本地保存，打卡支持导出 / 导入备份                                                             |
 | `/prototype/index.html` | Feature 999 HTML 原型的生成分发副本                                                                                                                                                                 |
 
 课程任务依据 V5 正式大纲第 11–43 课与课程负责人确认的工程 / 算法产出地图整理；工程补齐和可选算法单独标注，任务清单不表示后台功能已实现。产品原型使用本地合成状态，真实 Agent 能力按课程后续建设。
@@ -43,7 +44,7 @@ Docker 入口先从规范源准备 public 素材，再在镜像内以 `HOME_STAN
 
 - `src/app/`：服务端页面、统一布局、语义 Token 与响应式样式。
 - `src/app/page.tsx` / `home.module.css` / `investigation.tsx`：首页七段产品叙事，以“把经营问题，追查到有据可依”为主张；服务端正文与局部五步调查 Tabs 分离，复用品牌背景、按钮、标签和全站翻屏。案例摘录来源为 Feature 999 原型 S05 / S11，明确合成数据与规划边界；课程入口收于页尾。
-- `src/app/learning/`：学习指南的五屏叙事与独立 CSS Module；复用全站章节导航、翻屏、折叠与复制组件。课前清单覆盖硬件、软件、AI Coding、my-ai-infra、DBeaver、Compass 链路与最小 SDD 练习；学习打卡工具作为学员练习描述，当前页面提供准备清单。
+- `src/app/learning/`：学习指南的六屏叙事与独立 CSS Module；复用全站章节导航、翻屏、折叠与复制组件。课前清单覆盖硬件、软件、AI Coding、my-ai-infra、DBeaver、Compass 链路与最小 SDD 练习；`#checkin` 学习打卡由 `components/learning-checkin.tsx` 与规则模块 `lib/checkin.ts` 实现：记录课次、日期与一句收获，存入浏览器 `localStorage` 的 `compass-home-checkin-v1`（不读写准备清单的 `compass-home-readiness-v1`），可导出 / 导入 JSON 备份，设计见 [Feature 970](../../mai-specs/970-learning-checkin/design/TECH_DESIGN.md)。
 - `src/app/architecture/decisions.tsx`：架构目标与方案图之间的三页选型说明；第一页用关系图展示 Autonomous First 的 Hybrid 主控、Plan and Execute / ReAct / Multi-agent 混合 Loop，以及下沉为 Tool / Skill 的局部 Workflow；第二页呈现业务适配、工程可控、产品扩展和持续演进四大理由。第三个 Tab 比较 Monorepo、双语言 BFF / API、FastAPI、Agent 框架与 Temporal 的收益、代价和边界；正文依据 [技术设计](../../mai-specs/999-compass-product-course-landing-app/design/TECH_DESIGN.md)，外部框架能力链接官方文档。
 - `src/app/product/`：产品页的七屏内容、客户端场景切换及独立 CSS Module；企业设定来自 Feature 999 行业定义，数值演示复用原型 S05。
 - `src/app/scaffold/page.tsx`：项目脚手架七屏叙事；依据 [当前应用结构](../README.md) 展示 home、web、agent、memory、worker 五个 App 的职责、端口及实施状态。Memory 为健康检查脚手架，Worker 为无 HTTP 端口的进程脚手架。Monorepo 同时标注 `tools/data-seed/` 离线数据工具与 `data/retail/` 交付数据，保持五个 App 的服务边界。Monorepo 模块说明两项选择理由：集中跨服务上下文，支持 AI 关联检索与联动修改；统一 CI/CD、工程化规范和编码规范，提高团队协同治理效率。
@@ -56,7 +57,7 @@ Docker 入口先从规范源准备 public 素材，再在镜像内以 `HOME_STAN
 - `src/lib/course-map.ts`：课程页唯一展示数据，按 V5 第四至第十篇组织 33 课的工程与算法产出、4 组工程补齐、前置依赖、演示与验收；派生 74 条任务记录供页面、搜索与 CSV 共用。模块名为建设任务名，不承诺服务拆分或实施状态。课程范围仍以 [V5 正式大纲](../../../../../course/curriculum/v5/course_outline.md) 为准。
 - `src/app/course/page.tsx` / `course.module.css`：全景入口、七篇独立纵向 Landing 模块及搜索导出区；复用 StoryPage、Tabs、Disclosure、Accordion 与全站翻屏。`src/components/course-explorer.tsx` 搜索全部模块、Prompt、策略和验收内容，组合篇章与产出类型筛选，导出当前结果。
 - `scripts/prepare-assets.mjs`：在 dev / build 前从 Feature 999 的 `design/prototype/` 生成 `public/prototype/`，从 `context/dataagent-tech-stack/visuals/system-architecture.png` 生成 `public/resources/system-architecture.png`。同时调用 `scripts/business-schema.mjs`，从 [998 技术设计](../../mai-specs/998-business-data-seeding-tool/design/TECH_DESIGN.md) 及其唯一结构源 [business-schema.sql](../../mai-specs/998-business-data-seeding-tool/design/business-schema.sql) 派生 `public/resources/business-schema.json`；不访问数据库。分发副本不进入课程仓库；Turborepo 构建与测试输入包含对应源文件，SQL 新增未分域的表会阻止素材生成。
-- `tests/content.test.mjs`：验证页面与场景链接；`tests/course-map.test.mjs` 验证 11–43 课覆盖、任务契约、补充能力、组合查询与 CSV。`tests/business-schema.test.mjs` 验证全表/字段/外键覆盖、复合键基数、增量表归属及结构解析失败保护。
+- `tests/content.test.mjs`：验证页面与场景链接；`tests/course-map.test.mjs` 验证 11–43 课覆盖、任务契约、补充能力、组合查询与 CSV。`tests/checkin.test.mjs` 验证打卡校验、去重、损坏数据保护、备份解析与合并；`tests/e2e/checkin.spec.ts` 用 Playwright 在静态导出站点上按 Feature 970 的 AC 验证打卡页面（仅本地运行，未接入 CI；首次运行前执行 `pnpm --filter @compass/home exec playwright install --only-shell chromium`；会刷新 `.next/` 构建状态，切回服务端运行前重新执行 `build`）。`tests/business-schema.test.mjs` 验证全表/字段/外键覆盖、复合键基数、增量表归属及结构解析失败保护。
 - `scripts/system-schema.mjs` 从系统设计的领域章节、Mermaid 与表说明派生 `public/resources/system-schema.json`；`prepare-assets.mjs` 同时分发 `system-data-model.md`。支持表格对齐空白和显式/简写 REF，简写目标必须来自唯一 ER 关系；字段、表、引用和领域无法解析时构建失败；`tests/system-schema.test.mjs` 验证全量覆盖、复合租户引用、可空/一对一基数与失败保护。源文档纳入 Turbo 构建/测试输入，JSON 和文档下载副本仍为忽略的派生产物。
 - `react-bits.lock.json`：所安装 GhostFibers 注册表源码的 SHA-256；用户指定 JS-CSS 版本通过 TS 客户端组件使用。第三方许可见 [licenses/react-bits.md](licenses/react-bits.md)。本地只将 ref 更新移入 effect，以兼容当前 React 检查。
 
